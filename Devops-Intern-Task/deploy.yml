@@ -1,0 +1,45 @@
+Name: CI Pipeline
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs: 
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: https://github.com/BaronTechLab/Devops-Intern-Task
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '16'
+
+      - name: Install dependencies
+        run: npm install flake8
+        run: npm install gunicorn
+
+      - name: Run tests
+        run: npm run manage.py test
+        run: static code analysis flake8 .
+
+      - name: flake8-lint
+        run : flake8 .
+
+
+      - name: Build project
+        run: docker login
+        run: docker build -t my_django_app .
+        run: docker run -d -p 8000:8000 my_django_app
+
+      - name: test
+        run: echo "Tests completed successfully"
+
+      - name: Deploy application
+        run: echo "Deploying application."
