@@ -1,12 +1,13 @@
 FROM python:3.11-slim
 WORKDIR /app
+
+RUN apt-get update && apt-get install -y \
+
+COPY requirements.txt .
+
+RUN pip install --no-cache-dir -r requirements.txt
+
 COPY . .
-RUN pip install -r requirements.txt
-RUN apt get gunicorn "URL"
-EXPOSE 8000
-RUN apt-get update && apt-get install -y gunicorn
 
-CMD ["gunicorn", "--bind", "python", "manage.py"]
-
-
-
+RUN python manage.py collectstatic --noinput
+CMD ["gunicorn", "--bind", "0.0.0.0:8000", "myproject.wsgi:application"]   
